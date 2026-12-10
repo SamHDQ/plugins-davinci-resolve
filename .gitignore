@@ -1,0 +1,14 @@
+# Ejecutables compilados (se publican en Releases)
+*.exe
+*.exe.old
+*.exe.new
+
+# Capturas sueltas
+captura-*.png
+
+# Otro proyecto: actualizador de drivers NVIDIA
+ActualizadorDrivers.cs
+compilar.ps1
+Launcher.cs
+app.manifest
+Update-ResolveDrivers.ps1
