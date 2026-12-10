@@ -995,6 +995,19 @@ static class Program
             Rutas.AppData = Path.Combine(r, "AppData"); Rutas.ProgramData = Path.Combine(r, "ProgramData");
         }
         else Updater.Limpiar();
+
+        // Actualizar sin ventana: PluginsResolve.exe --actualizar  (código 0 = actualizada o ya al día)
+        if (args.Length >= 1 && args[0] == "--actualizar")
+        {
+            try
+            {
+                var r = Updater.Latest();
+                if (!Updater.IsNewer(r.Version)) return 0;
+                Updater.Install(r, p => { }).GetAwaiter().GetResult();
+                return 0;
+            }
+            catch { return 1; }
+        }
         // Prueba sin ventana: PluginsResolve.exe --selftest salida.txt [carpetaFalsa]
         if (args.Length >= 2 && args[0] == "--selftest")
         {
